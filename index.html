@@ -1,1 +1,112 @@
 
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play-Mania</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #100d24;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #21154a;
+  padding: 25px;
+}
+h1 { color: #d9a5ff; font-size: 34px; }
+main { padding: 25px 15px; }
+.card {
+  background: #251c45;
+  padding: 25px;
+  margin: 20px auto;
+  border-radius: 15px;
+  max-width: 400px;
+}
+button {
+  background: #a34cff;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:hover { background: #792bd1; }
+#resultado {
+  font-size: 25px;
+  color: #e0aaff;
+  margin: 20px;
+}
+footer {
+  padding: 20px;
+  color: #aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 PLAY-MANIA</h1>
+  <p>Seu mundo de diversão começa aqui!</p>
+</header>
+
+<main>
+  <h2>Escolha seu jogo</h2>
+
+  <div class="card">
+    <h2>🎲 Adivinhe o número</h2>
+    <p>Tente descobrir o número secreto!</p>
+    <button onclick="jogar()">Jogar agora</button>
+    <div id="resultado"></div>
+  </div>
+
+  <div class="card">
+    <h2>✨ Teste sua sorte</h2>
+    <p>Descubra uma mensagem surpresa.</p>
+    <button onclick="surpresa()">Descobrir</button>
+    <div id="surpresa"></div>
+  </div>
+</main>
+
+<footer>
+  © 2026 Play-Mania - Diversão gratuita
+</footer>
+
+<script>
+function jogar() {
+  let numero = Math.floor(Math.random() * 10) + 1;
+  let tentativa = prompt("Escolha um número de 1 a 10");
+
+  if (tentativa === null) return;
+
+  if (Number(tentativa) === numero) {
+    document.getElementById("resultado").innerText =
+      "🎉 Você acertou!";
+  } else {
+    document.getElementById("resultado").innerText =
+      "O número era " + numero + ". Tente novamente!";
+  }
+}
+
+function surpresa() {
+  let mensagens = [
+    "Você é incrível! ⭐",
+    "Hoje é dia de diversão! 🎮",
+    "Continue jogando! ✨",
+    "Uma nova aventura espera por você!"
+  ];
+
+
+let escolha = Math.floor(Math.random() * mensagens.length);
+  document.getElementById("surpresa").innerText = mensagens[escolha];
+}
+</script>
+
+</body>
+</html>
